@@ -1,102 +1,48 @@
-# Vehicle-Expense-Tracking-WebApp
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.svg"><img src=".github/assets/banner-light.svg" width="100%" alt="Vehicle Expense Tracking: what your vehicles cost, and how much fuel they use"></picture>
 
-A local-ready **Vehicle Expense Tracking** web application built with **Blazor (.NET 8)** and **Microsoft SQL Server (MSSQL)**.  
-Track multiple vehicles, log expenses (fuel, maintenance, etc.), and view reports including fuel consumption and vehicle comparisons.
+A web app that keeps the expenses of your vehicles in one place: fuel, maintenance, insurance, inspection, tyres and washing. It runs on your own computer, and the data stays in your own SQL Server. Built with Blazor (.NET 8) and Entity Framework Core. The interface is in Turkish.
 
----
+## What it does
 
-## Key Features
+- **Several vehicles.** Add as many as you want, with their plate, model, fuel type and kilometres.
+- **Expenses.** Log them for each vehicle, and filter them by type, date and amount.
+- **Fuel consumption.** L/100km for each fill, from the litres and the kilometres you enter.
+- **Reports.** Costs by month, by type, by vehicle and by year.
+- **Comparison.** Two vehicles side by side, with the cost per kilometre and the more economical one marked.
 
-- **Multiple Vehicles**: Add and manage as many vehicles as you want.
-- **Expense Tracking**: Log unlimited expenses per vehicle (fuel, maintenance, repairs, insurance, etc.).
-- **Expense Listing**: View and filter expense history per vehicle.
-- **Fuel Consumption Report**: Using **fuel liters** and **odometer/km** data, view **L/100km** consumption statistics.
-- **Yearly Insights**: Review yearly summaries and compare trends across years.
-- **2-Vehicle Comparison**: Compare up to **two vehicles** side-by-side (costs, consumption, totals).
-- **Local & Private**: Data is stored locally on your SQL Server instance.
+## Run it
 
----
+You need the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) and SQL Server. LocalDB, which usually comes with Visual Studio, works without any changes.
 
-## Tech Stack
+```sh
+git clone https://github.com/Muhammededgn/Vehicle-Expense-Tracking-WebApp.git
+cd "Vehicle-Expense-Tracking-WebApp/Vehicle Expense Tracking Web App"
 
-- **Blazor Web App** (.NET 8)
-- **C#**
-- **Entity Framework Core (Code First + Migrations)**
-- **Microsoft SQL Server (Local)**
-
----
-
-## Prerequisites
-
-- **.NET SDK 8.x**
-- **SQL Server** (choose one)
-  - SQL Server Express / Developer Edition
-  - OR LocalDB (commonly installed with Visual Studio)
-- (Recommended) **Visual Studio 2026**
-
----
-
-## Getting Started (Local Setup)
----
-### 1) Clone the repository
-
-```bash
-git clone https://github.com/Alperen-Tasdemir/Vehicle-Expense-Tracking-Web-App.git
-cd Vehicle-Expense-Tracking-Web-App
-```
-### 2) Configure SQL Server connection string
-Open appsettings.json (or appsettings.Development.json) and set your local SQL Server instance.
-Example (SQL Server Express):
-```bash
-  "ConnectionStrings": {
-    "DefaultConnection": "Server=YOURSERVERNAME;Database=VehicleExpenseTrackingDb;Trusted_Connection=True;TrustServerCertificate=True;"
-  }
-```
-### 3)Database Initialization (Migrations)
-This project uses EF Core migrations. On first setup, creating tables is automatic once you run database update.
-
-#### 1) Option A — Visual Studio (Package Manager Console)
-Open Tools → NuGet Package Manager → Package Manager Console then Run
-
-#### 2)Option B — .NET CLI
-Install EF tool if needed:
-```bash
-dotnet tool install --global dotnet-ef
-```
-Then update the database:
-```bash
-dotnet ef database update
-```
-Run the Application
-```bash
+dotnet tool install --global dotnet-ef   # only once
+dotnet ef database update                # creates the database and its tables
 dotnet run
 ```
-Then open the URL shown in the console output (typically something like):
-```bash
-https://localhost:####
-http://localhost:####
+
+Then open the address shown in the console, `http://localhost:5098` by default. In Visual Studio, you can run `Update-Database` in the Package Manager Console instead of the `dotnet ef` commands.
+
+To use another SQL Server, such as Express, change the connection string in `appsettings.json`:
+
+```json
+"ConnectionStrings": {
+  "DatabaseBaglantisi": "Server=YOUR_SERVER;Database=VehicleExpenseTracking;Trusted_Connection=True;TrustServerCertificate=True;"
+}
 ```
 
----
-## How Fuel Consumption is Calculated
+## How fuel consumption is calculated
 
-Fuel consumption is shown as Liters per 100 km (L/100km):
+Each fill is compared with the one before it:
 
-L/100km = (FuelLiters / DrivenKm) × 100
+```
+L/100km = litres filled / kilometres since the previous fill × 100
+```
 
-The accuracy depends on consistent fuel and kilometer/odometer entries.
-
-## Suggested Workflow Inside the App
-
-1) Add a vehicle
-
-2) Enter expenses (fuel, maintenance, etc.)
-
-3) Review lists and totals
-
-4) Check fuel consumption reports
-
-5) Compare up to two vehicles for yearly/overall insights
+So the first fill has no value, and the result is only right if you fill the tank to the same level and enter the kilometres each time.
 
 ## Contributing
-Pull requests are welcome. For major changes, please open an issue first to discuss what you’d like to change.
+
+Pull requests are welcome. For a large change, please open an issue first.
