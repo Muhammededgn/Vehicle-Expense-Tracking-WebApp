@@ -7,18 +7,18 @@
 @rendermode InteractiveServer
 
 <div class="page-home">
-    <PageTitle>Araç Masraf Takip</PageTitle>
+    <PageTitle>AraÃ§ Masraf Takip</PageTitle>
 
-    <h1>Araç Masraf Takip</h1>
+    <h1>AraÃ§ Masraf Takip</h1>
 
     @if (yukleniyor)
     {
-        <p>Yükleniyor...</p>
+        <p>YÃ¼kleniyor...</p>
     }
     else if (araclar == null || !araclar.Any())
     {
-        <p>Henüz araç eklenmemiş.</p>
-        <p><a href="/arac-ekle">İlk aracınızı ekleyin</a></p>
+        <p>HenÃ¼z araÃ§ eklenmemiÅŸ.</p>
+        <p><a href="/arac-ekle">Ä°lk aracÄ±nÄ±zÄ± ekleyin</a></p>
     }
     else
     {
@@ -40,7 +40,7 @@
                         </div>
                         <div class="stat">
                             <span class="stat-label">Toplam Masraf</span>
-                            <span class="stat-value">@GetToplamMasraf(arac).ToString("N2") ?</span>
+                            <span class="stat-value">@GetToplamMasraf(arac).ToString("N2") â‚º</span>
                         </div>
                     </div>
                 </div>
@@ -49,7 +49,7 @@
             <div class="arac-card add-card" @onclick="YeniAracEkle">
                 <div class="add-card-content">
                     <span class="add-icon">+</span>
-                    <span class="add-text">Yeni Araç Ekle</span>
+                    <span class="add-text">Yeni AraÃ§ Ekle</span>
                 </div>
             </div>
         </div>
